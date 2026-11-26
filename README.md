@@ -1,15 +1,12 @@
-# [Your Name] | SOC Analyst Portfolio
+AKINRINADE SAMSON OLAOLUWA | SOC Analyst Portfolio
 
 Entry-level SOC analyst candidate with an HND in Statistics, building hands-on detection and investigation skills in a home SIEM lab. I enjoy turning large volumes of log data into clear, evidence-based incident decisions.
 
-📍 [Your City, Country] | 📧 [your.email@example.com] | 🔗 [LinkedIn URL]
-
----
+📍 OYO STATE, NIGERIA | 📧 samson.shegun736@gmail.com | 🔗 https://www.linkedin.com/in/samson-akinrinade-ab255a433/
 
 ## About me
 
 My statistics background trains me to separate **signal from noise**, spot anomalies against a baseline, and treat false positives as a measurable cost. I apply the same thinking to security alerts: verify the source, check the outcome, scope the impact, then document and escalate.
-
 ---
 
 ## Featured projects
