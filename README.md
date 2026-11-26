@@ -23,7 +23,7 @@ My statistics background trains me to separate **signal from noise**, spot anoma
 | 8 | [CASE-000: Token approval assessment (benign)](incident-reports/CASE-000-token-approval-assessment-benign.md) | Onchain investigation: approvals, contract provenance, funds flow, evidence-based verdict | ✅ Complete |
 | 9 | [CASE-001: USDT approval-phishing drain](incident-reports/CASE-001-usdt-approval-phishing-drain.md) | Onchain incident reconstruction, laundering trail, pre-signature signals, user guidance | ✅ Complete (200k USDT untraced) |
 | 10 | [SIGNALS-001: Onchain detection signal catalog](detections/SIGNALS-001-onchain-signal-catalog.md) | Turning findings into testable signals; false positives, base rates, precision | 🔄 Draft, reviewed (hypotheses) |
-| 11 | [LAB-002: SSH detection in Splunk, compared with Wazuh](labs/LAB-002-splunk-ssh-detection.md) | SPL, field extraction, sliding-window detection, dashboard, ingestion reconciliation | ✅ Complete (screenshots pending) |
+| 11 | [LAB-002: SSH detection in Splunk, compared with Wazuh](labs/LAB-002-splunk-ssh-detection.md) | SPL, field extraction, sliding-window detection, dashboard, ingestion reconciliation | ✅ Complete |
 
 ---
 
