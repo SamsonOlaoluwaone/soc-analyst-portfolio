@@ -22,13 +22,13 @@ A small, exact-amount WBTC approval was granted to a young but verified contract
 
 **2. The spender.**
 - Contract, source verified (exact match), name `MetricOmmPoolLiquidityAdder`.
-- Created Oct 29, 2026 (about 18 days before this review) by calling a deployer contract (`0x677d2B11…71ef`), which created two contracts. The deployer is used only by the creator wallet.
-- Constructor arguments: pool factory `0x2a53833c…8f32` (`MetricOmmPoolFactory`) and the WETH contract.
+- Created Oct 29, 2026 (about 18 days before this review) by calling a deployer contract , which created two contracts. The deployer is used only by the creator wallet.
+
 
 **3. Provenance.**
-- Creator wallet `0x8C53D8c8…C3a8`: about 2 years 85 days old, active, with 63 prior transactions when it deployed the adder.
+- Creator wallet : about 2 years 85 days old, active, with 63 prior transactions when it deployed the adder.
 - The **same wallet created the factory**, about 61 days before this review.
-- Third-party data documentation lists `0x2a53833c…8f32` as the Metric pool factory, and DefiLlama lists a protocol named Metric as an AMM-style DEX. These are third-party sources, not an official announcement.
+- Third-party data documentation lists as the Metric pool factory, and DefiLlama lists a protocol named Metric as an AMM-style DEX. These are third-party sources, not an official announcement.
 - The creator's funding source is an unlabeled wallet (not informative).
 
 **3a. Correction to my own first pass.** I first recorded the creator wallet as about 61 days old and listed a short history as a concern. That number was misread; the explorer's "First" field showed 2 years 85 days. 61 days is when the factory was created.
@@ -67,11 +67,11 @@ A small, exact-amount WBTC approval was granted to a young but verified contract
 > This approval lets the Metric liquidity helper use up to 0.00070926 WBTC from your wallet to add liquidity. It is a limited amount, and the contract is a verified, actively used one. You can review or revoke it later in your wallet's approvals list.
 
 ## Recommended actions
-- **Here:** none. Close as benign; optionally tag the spender "monitor" because of its age.
-- **To raise confidence:** find the protocol's official list of contract addresses (documentation or code repository) and confirm the adder is listed; run Etherscan's proxy checker; look for a published audit.
+- **Close as benign and optionally tag the spender "monitor" because of its age.
+- **To raise confidence:** Find the protocol's official list of contract addresses (documentation or code repository) and confirm the adder is listed. Run Etherscan's proxy checker,  look for a published audit.
 
 ## Limits
-Third-party data sources; no official confirmation of the adder; I did not audit the code; some signals (age, labels) are weak on their own.
+Third-party data sources:  no official confirmation of the adder; I did not audit the code; some signals (age, labels) are weak on their own.
 
 ## Lessons learned
 1. In an approval, the "To" field is the token; read the decoded input to find the spender.
