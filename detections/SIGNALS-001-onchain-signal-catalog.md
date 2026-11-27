@@ -1,8 +1,8 @@
-# SIGNALS-001: Onchain Detection Signal Catalog (Draft)
+# SIGNALS-001: On-chain Detection Signal Catalog
 
-**Purpose:** turn findings from my two onchain cases into documented, testable detection signals that could improve wallet warnings and protection controls.
+**Purpose:** turn findings from my two on-chain cases into documented, testable detection signals that could improve wallet warnings and protection controls.
 
-**Status:** every signal below is a **hypothesis**. Thresholds are placeholders, and none has been tested against real data. My evidence is two cases (CASE-000, a benign approval, and CASE-001, a $1M drain), which is enough to motivate signals but not to validate them.
+**Status:** every signal below is a **hypothesis**. Thresholds are placeholders, and none has been tested against real data. My evidence is two cases (CASE-000, a benign approval, and CASE-001, a $1M drain)
 
 ## Summary
 
@@ -86,7 +86,7 @@
 - **Informational note:** S2 and S3 fire together on a young spender (S3 never triggers a note on its own).
 - **Log and monitor:** S9 or S10 fire.
 
-### Check against my two cases (n = 2, illustration only, not validation)
+### Check against my two cases (illustration only, not validation)
 
 | | CASE-001 (drain) | CASE-000 (benign) |
 |---|---|---|
