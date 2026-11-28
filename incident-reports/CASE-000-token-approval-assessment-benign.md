@@ -42,11 +42,6 @@ A small, exact-amount WBTC approval was granted to a young but verified contract
 - Contract balance 0 ETH.
 - Internal transactions show ETH deposited into WETH and small leftover amounts returned to the sender (matched for four wallets).
 
-**6. Code structure (high level, not an audit).**
-- Functions: add liquidity (two variants), `multicall`, `refundETH`, `sweepToken`, `unwrapWETH9`. No owner, admin, or upgrade functions in the ABI.
-- The ABI includes an `InvalidPool` error, consistent with a check that pools belong to the factory.
-- Etherscan flags a proxy heuristic (not verified by me; `multicall` calls the contract on itself, which I believe commonly triggers it).
-- No audit submitted on Etherscan.
 
 ## Scorecard
 
@@ -63,12 +58,10 @@ A small, exact-amount WBTC approval was granted to a young but verified contract
 **This case:** the signal would fire on age alone, and the verdict is benign, so it is a likely **false positive**.
 **Improvement:** require additional conditions before warning: unlimited amount, unverified source, very few distinct users, a spender with no history, or a large outbound transfer shortly after the approval.
 
-## User-facing guidance (example)
-> This approval lets the Metric liquidity helper use up to 0.00070926 WBTC from your wallet to add liquidity. It is a limited amount, and the contract is a verified, actively used one. You can review or revoke it later in your wallet's approvals list.
 
 ## Recommended actions
-- **Close as benign and optionally tag the spender "monitor" because of its age.
-- **To raise confidence:** Find the protocol's official list of contract addresses (documentation or code repository) and confirm the adder is listed. Run Etherscan's proxy checker,  look for a published audit.
+- Close as benign and optionally tag the spender "monitor" because of its age.
+- To raise confidence, find the protocol's official list of contract addresses (documentation or code repository) and confirm the adder is listed. Run Etherscan's proxy checker,  look for a published audit.
 
 ## Limits
 Third-party data sources:  no official confirmation of the adder; I did not audit the code; some signals (age, labels) are weak on their own.
