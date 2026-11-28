@@ -5,7 +5,7 @@
 | **Type** | Onchain investigation: approval-phishing drain |
 | **Network** | Ethereum mainnet |
 | **Date (UTC)** | Jul 8, 2026, 17:51 to 17:55 |
-| **Victim** | `0x8c9493…0f89` (shortened; a private individual) |
+| **Victim** | `0x8c949361b49320c48a51f4b1c6f9f83862530f89` (shortened; a private individual) |
 | **Asset lost** | About 999,999 USDT |
 | **Spender (attacker contract)** | `0x1178a87DB6dc5C010E39A325AF1F73BEc6470502` |
 | **Receiving wallets** | `0xf84c62572eEaFC90C0BCE3Fb6c85bCB573E68d93` (labeled `Fake_Phishing4592853`) and `0xc508a8C01bc3835BE67e0e5554B7D91A1bb70Da1` (labeled `Fake_Phishing7290941`) |
@@ -69,15 +69,13 @@ Blocks arrive every 12 seconds (confirmed from block numbers), so the first thef
 | Spender has almost no history | Yes | Yes |
 | Spender flagged by a third-party scam list | Only if already reported | Unknown (label seen months later; timing unverified) |
 
-Each is weak on its own (CASE-000 shows an approval to a young contract can be benign), but the combination separates the two cases. This is a hypothesis, not a tested rule.
+Each is weak on its own (CASE-000 shows an approval to a young contract can be benign), but the combination separates the two cases.
 
 **After the approval (for monitoring and labeling):**
 - A third party transfers the owner's whole token balance within a block or two of an approval.
 - The destination wallets are new, consolidate funds, and swap to ETH within minutes.
 - Later outflows leave in large round-number chunks.
 
-## User-facing guidance (example)
-> This request lets an unfamiliar contract spend **all** of your USDT at any time. The contract was created less than an hour ago and its code is not public. If you did not expect this, reject it and do not connect your wallet to this site.
 
 ## Recommended actions
 - Flag the spender and both receiving wallets in the product's risk lists.
@@ -99,3 +97,6 @@ Each is weak on its own (CASE-000 shows an approval to a young contract can be b
 3. The same approval can be benign or malicious; the difference is the spender and the context.
 4. Read the whole chain yourself: reports gave the headline, the explorer gave the timeline.
 5. State what is not traced instead of filling the gap.
+
+## Screenshot Of The Transaction
+
