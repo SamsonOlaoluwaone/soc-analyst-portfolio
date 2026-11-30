@@ -24,15 +24,8 @@ Load the SSH logs from `ubuntu-server` into Splunk, validate the ingestion, and 
 
 **Time zone:** Splunk first displayed New York time. The preferences page would not save, and the Settings menu had no Users section, so I changed the Kali VM's time zone to UTC and restarted Splunk, which made the display UTC.
 
-**Unresolved:** Splunk reported "KV Store failed to start". It did not affect searches, uploads, or dashboards, and I did not investigate it.
 
-## Field extraction
 
-```
-rex "Failed password for (?:invalid user )?(?<user>\S+) from (?<src_ip>\S+) port (?<src_port>\d+)"
-```
-
-The optional `invalid user` phrase matters: failed logins for real accounts (such as root) do not contain it.
 
 ## Reproducing IR-002 (Oct 22, 18:00 to 18:10 UTC)
 
@@ -58,7 +51,7 @@ The optional `invalid user` phrase matters: failed logins for real accounts (suc
 | Peak failures seen | 13 | **22** |
 | Can a burst be split at a boundary? | Yes (root's six failures were split across two buckets) | No |
 
-A threshold of 15 failures in 5 minutes would have **missed** this attack with fixed buckets and **caught** it with the sliding window. The distinct-user count separates brute force (few accounts) from password spraying (many accounts).
+A threshold of 15 failures in 5 minutes would have **missed** this attack with fixed buckets and **caught** it with the sliding window. The distinct-user count separates brute force  from password spraying.
 
 ## Dashboard: SSH Brute Force Monitor
 
@@ -69,34 +62,33 @@ A threshold of 15 failures in 5 minutes would have **missed** this attack with f
 | Top targeted accounts | `top limit=10 user` | Dominated by two local tests (`wronguser`, `fakeuser`) |
 | Top targeted accounts, remote only | Same, with `where src_ip!="127.0.0.1"` | **67** failures: test 15, admin 14, root 9, oracle 9, dupetest3 9, dupetest2 6, dupetest 3, timetest1 and timetest2 1 each |
 
-Of 121 failed logins, 54 came from the server itself (121 minus 67). Separating local from remote sources removes noise that a loopback source cannot explain as an external attack.
+Of 121 failed logins, 54 came from the server itself.
 
-*(Add: full-page screenshot of the dashboard to `/evidence`.)*
 
-## Investigating the unexplained September activity
-The daily chart showed two bars of about 18 failures each in late September that I could not place.
+ ![panel](../evidence/panel1.png)
 
-| Finding | Detail |
-|---|---|
-| Source | `127.0.0.1` only (the server itself) |
-| Failures | 36, between Sep 24 00:28 and Sep 26 16:09 UTC |
-| Accounts | `wronguser` (invented) and `shegzbaba` (my own) |
-| Successful logins in the window | One: Sep 24 14:30:12 UTC, `shegzbaba` by password, from `192.168.56.1` (my host computer) |
 
-The failures came from loopback and the one success came from a different address, so there is no "failures then success from the same source" pattern. I confirmed this was my own SSH testing. Verdict: **benign**.
+
+
+ ![panel2](../evidence/panel2.png)
+
+
+
+
+
 
 ## Splunk and Wazuh compared (from this lab)
 
 | | Wazuh | Splunk |
 |---|---|---|
-| How data arrived | Agent on the host, live | Exported file uploaded manually (not live monitoring) |
+| Data injection | Agent on the host, live | Exported file uploaded manually (not live monitoring) |
 | Detection | Ready-made rules (e.g. 5710, 5712) | Searches I wrote, with control over window and threshold |
 | Counts in this lab | 48 alerts for 24 log lines until the duplicate source was removed | 24 events, because the file was loaded once |
 | Timestamps | Stamped by the manager's clock (offsets measured in FINDING-002) | Read from the log's own UTC timestamps |
 | Strength | Detects as it happens, with context such as MITRE tags | Flexible analysis and dashboards on any field |
 | Limitation | Rule behavior is partly fixed | Needs a live feed to detect in real time |
 
-## Searches used (final forms)
+## Searches used
 
 ```
 # count and reconcile
