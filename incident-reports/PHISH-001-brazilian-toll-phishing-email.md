@@ -62,12 +62,11 @@ All work was static. I read the email as text, listed links in defanged form, lo
 | Block the sender and the **exact link host**. Do not block all of `run.app` or all of Microsoft's range. | Stops this campaign without breaking honest services |
 | Search mail logs for the same sender, subject, or link host, and remove other copies | Finds and contains the spread |
 | Search DNS and web proxy logs for the link host | Shows who clicked |
-| If anyone clicked or entered details: reset their credentials and warn them | Limits the harm |
+| If anyone clicked or entered details, reset their credentials and warn them | Limits the harm |
 | Report the host to the cloud provider's abuse team | Gets the page taken down |
 | Warn users in plain language (see below) | Teaches people to spot it |
 
 ## Detection ideas
-These are hypotheses for tuning, not tested rules:
 - A sender domain with no valid top-level ending.
 - A first `Received` hop announcing `[127.0.0.1]` or `localhost`.
 - SPF, DKIM, and DMARC all `none` together.
@@ -79,8 +78,7 @@ These are hypotheses for tuning, not tested rules:
 
 ## Lessons learned
 1. Read `Received` lines from the bottom up, and trust what the receiving server recorded, not what the sender announced.
-2. Keep **observations** (exact evidence) separate from **conclusions** (what they mean).
-3. In any link, find the `@` first: everything before it is decoration.
+2. Keep **observations** separate from **conclusions**.
+3. In any link, find the `@` first, everything before it is decoration.
 4. A clean reputation result on new infrastructure is not reliable. Build the case from the email itself.
-5. A text search finds letters, not meaning: read the surrounding text before concluding.
-6. Say exactly what you could not confirm.
+5. Say exactly what you could not confirm.
