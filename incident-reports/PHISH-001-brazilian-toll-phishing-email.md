@@ -40,6 +40,25 @@ All work was static. I read the email as text, listed links in defanged form, lo
 | urlscan.io | One public scan (Nov 17, 2026, 14:36 UTC, manual, scanned from France). No verdict. No screenshot. Main IP belongs to Google Cloud Platform. TLS certificate issued Nov 3, 2026. | Confirms Google-cloud hosting. No screenshot, so the page a victim saw in April **was not observed**. |
 | Saved page text (urlscan DOM) | No `<form`, no `password`, no `placa`. One `cpf` match, which was a false alarm inside embedded image data (base64). 22 matches for `form`, probably inside words such as "transform" (not verified). | A text search finds letters, not meaning. The stored page shows no form, but it is a November copy and tells us little about April. |
 
+## Screenshot Of The checks
+
+ ![check1](../evidence/virustotal-email.png)
+
+
+
+
+
+ ![check2](../evidence/urlscan-email-1.png)
+
+
+
+
+
+
+ ![check3](../evidence/urlscan-email-2.png)
+
+
+
 ## Verdict and reasoning
 **Phishing, high confidence.** The sender address uses a "domain" with no ending, so it cannot be a real internet address, and the sender set up no SPF, DKIM, or DMARC at all. Together with a link that hides its destination behind a fake `microsoft.com` username and a first server that introduced itself as "this computer", the email was built to deceive. Several independent clues agree, so the verdict does not rest on any single check, and it does not depend on reputation results.
 
