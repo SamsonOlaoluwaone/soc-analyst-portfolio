@@ -25,7 +25,6 @@ My statistics background trains me to separate **signal from noise**, spot anoma
 | 10 | [SIGNALS-001: Onchain detection signal catalog](detections/SIGNALS-001-onchain-signal-catalog.md) | Turning findings into testable signals; false positives, base rates, precision | 🔄 Draft, reviewed (hypotheses) |
 | 11 | [LAB-002: SSH detection in Splunk, compared with Wazuh](labs/LAB-002-splunk-ssh-detection.md) | SPL, field extraction, sliding-window detection, dashboard, ingestion reconciliation | ✅ Complete |
 | 12 | [PHISH-001: Phishing email impersonating a Brazilian toll service](incident-reports/PHISH-001-brazilian-toll-phishing-email.md) | Email header analysis, SPF/DKIM/DMARC, link analysis, defanging, evidence-based verdict | ✅ Complete |
-| 13 | [PLAYBOOK-001: Phishing email triage checklist](playbooks/PLAYBOOK-001-phishing-email-triage.md) | Repeatable process, reasons and impact for each step, scope search template | ✅ Complete |
 
 ---
 
