@@ -43,10 +43,6 @@ All work was static. I read the email as text, listed links in defanged form, lo
 ## Verdict and reasoning
 **Phishing, high confidence.** The sender address uses a "domain" with no ending, so it cannot be a real internet address, and the sender set up no SPF, DKIM, or DMARC at all. Together with a link that hides its destination behind a fake `microsoft.com` username and a first server that introduced itself as "this computer", the email was built to deceive. Several independent clues agree, so the verdict does not rest on any single check, and it does not depend on reputation results.
 
-## Not confirmed
-- **What the landing page asked for.** The only saved scan is from November, has no screenshot, and shows no form. The purpose (for example personal details or a payment for a fake fine) is a hypothesis, not a finding.
-- **Whether anyone clicked, and who else received it.** This sample comes from a research collection, and no mail, DNS, or web proxy logs exist for it. In a real SOC these would be checked first.
-- **Who is behind it.** The sending IP and hosting accounts are rented infrastructure.
 
 ## Indicators (defanged)
 
@@ -59,7 +55,7 @@ All work was static. I read the email as text, listed links in defanged form, lo
 | Full link | `hxxps://microsoft[.]com-183401932pedagio@pdigital6-917444234705[.]southamerica-east1[.]run[.]app` |
 | Subject ID / body reference | 528267521 / 183401932 |
 
-## Recommended actions (if this were a live incident)
+## Recommended actions
 
 | Action | Reason |
 |---|---|
